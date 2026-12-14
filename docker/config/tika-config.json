@@ -1,0 +1,26 @@
+{
+  "pipes": {
+    "numClients": 2,
+    "forkedJvmArgs": ["-Xmx1g"]
+  },
+  "parse-context": {
+    "timeout-limits": { "totalTaskTimeoutMillis": 120000 }
+  },
+  "text-recognizers": [],
+  "parsers": [
+    {
+      "pdf-parser": {
+        "maxMainMemoryBytes": 50000000,
+        "extractInlineImages": false,
+        "extractUniqueInlineImagesOnly": true,
+        "pages": { "text": "EXTRACT" }
+      }
+    },
+    {
+      "default-parser": {
+        "exclude": ["tesseract-ocr-parser", "executable-parser", "universal-executable-parser"]
+      }
+    }
+  ]
+}
+
